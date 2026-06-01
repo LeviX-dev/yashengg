@@ -1,0 +1,471 @@
+/* ── EmployeeTable.css ─────────────────────────────────────────────────────
+   Scoped styles for the redesigned Employee Table page.
+   All classes are prefixed with "et-" to avoid collisions.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── Page ──────────────────────────────────────────────────────────────────── */
+.et-page {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ── Card override (cleaner border) ─────────────────────────────────────────── */
+.et-card {
+  border: 1px solid #E5E7EB !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* ── Toolbar ─────────────────────────────────────────────────────────────────── */
+.et-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.et-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── Base button ─────────────────────────────────────────────────────────────── */
+.et-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  white-space: nowrap;
+  line-height: 1;
+}
+.et-btn:hover   { opacity: 0.88; }
+.et-btn:active  { transform: scale(0.98); }
+.et-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Variants */
+.et-btn-purple          { background: #7C3AED; color: #fff; }
+.et-btn-green           { background: #16A34A; color: #fff; }
+.et-btn-amber           { background: #D97706; color: #fff; }
+.et-btn-red             { background: #DC2626; color: #fff; }
+.et-btn-outline         { background: #fff; color: #374151; border: 1px solid #D1D5DB; }
+.et-btn-outline:hover   { background: #F9FAFB; }
+.et-btn-outline-red     { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+.et-btn-outline-red:hover { background: #FEE2E2; }
+
+/* ── Icon-only button ────────────────────────────────────────────────────────── */
+.et-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  background: #fff;
+  color: #6B7280;
+  cursor: pointer;
+  font-size: 18px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.et-icon-btn:hover {
+  background: #F9FAFB;
+  border-color: #D1D5DB;
+}
+
+/* ── Column visibility dropdown ──────────────────────────────────────────────── */
+.et-col-menu {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  z-index: 1000;
+  background: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  padding: 6px;
+  min-width: 170px;
+}
+.et-col-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #374151;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s;
+}
+.et-col-item:hover { background: #F3F4F6; }
+
+/* ── Filter row ──────────────────────────────────────────────────────────────── */
+.et-filter-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid #F3F4F6;
+}
+.et-filter-row .form-select {
+  flex: 1;
+  min-width: 140px;
+  height: 36px;
+  font-size: 13px;
+}
+
+/* ── Table header bar ─────────────────────────────────────────────────────────── */
+.et-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.et-table-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.et-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 100px;
+  background: #EDE9FE;
+  color: #5B21B6;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ── Search ──────────────────────────────────────────────────────────────────── */
+.et-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.et-search-wrap i {
+  position: absolute;
+  left: 10px;
+  font-size: 16px;
+  color: #9CA3AF;
+  pointer-events: none;
+}
+.et-search-input {
+  padding: 0 12px 0 34px;
+  height: 34px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #F9FAFB;
+  color: #111827;
+  width: 220px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.et-search-input:focus {
+  border-color: #7C3AED;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+}
+.et-search-input::placeholder { color: #9CA3AF; }
+
+/* ── Selected info bar ───────────────────────────────────────────────────────── */
+.et-selected-bar {
+  display: flex;
+  align-items: center;
+  padding: 9px 20px;
+  background: #7C3AED;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ── Table ───────────────────────────────────────────────────────────────────── */
+.et-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.et-table thead tr {
+  background: #F9FAFB;
+}
+
+.et-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #9CA3AF;
+  border-bottom: 1px solid #F3F4F6;
+  white-space: nowrap;
+}
+
+.et-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid #F9FAFB;
+  color: #374151;
+  vertical-align: middle;
+}
+
+.et-table tbody tr {
+  transition: background 0.12s;
+}
+.et-table tbody tr:hover td {
+  background: #FAFAFA;
+}
+.et-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.et-row-selected td {
+  background: #F5F3FF !important;
+}
+
+/* ── Table cell helpers ──────────────────────────────────────────────────────── */
+.et-num {
+  color: #9CA3AF;
+  font-size: 12px;
+  text-align: center;
+}
+.et-cell-muted {
+  color: #6B7280;
+}
+
+/* ── Employee avatar cell ────────────────────────────────────────────────────── */
+.et-emp-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.et-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+}
+.et-emp-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: #111827;
+  line-height: 1.3;
+}
+.et-emp-sub {
+  font-size: 11px;
+  color: #9CA3AF;
+  margin-top: 1px;
+  line-height: 1.3;
+}
+
+/* ── Status toggle ───────────────────────────────────────────────────────────── */
+.et-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.et-status-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── Checkbox ────────────────────────────────────────────────────────────────── */
+.et-checkbox {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  accent-color: #7C3AED;
+}
+
+/* ── Empty state ─────────────────────────────────────────────────────────────── */
+.et-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: #9CA3AF;
+  font-size: 14px;
+}
+
+/* ── Pagination ──────────────────────────────────────────────────────────────── */
+.et-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-top: 1px solid #F3F4F6;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.et-pagination-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.et-pg-label {
+  font-size: 13px;
+  color: #6B7280;
+}
+.et-pg-select {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #374151;
+  background: #fff;
+  outline: none;
+}
+.et-pg-info {
+  font-size: 13px;
+  color: #6B7280;
+}
+.et-pg-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid #E5E7EB;
+  background: #fff;
+  color: #374151;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, border-color 0.12s;
+}
+.et-pg-btn:hover:not(:disabled) {
+  background: #EDE9FE;
+  border-color: #C4B5FD;
+  color: #5B21B6;
+}
+.et-pg-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Modal overrides ─────────────────────────────────────────────────────────── */
+.et-modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #F3F4F6;
+  background: #fff;
+}
+.et-modal-title {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #111827 !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.et-modal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #EDE9FE;
+  color: #5B21B6;
+}
+.et-modal-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #F3F4F6;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Form controls inside modal */
+.modal .form-control,
+.modal .form-select {
+  height: 36px;
+  font-size: 13px;
+  border-color: #E5E7EB;
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.modal .form-control:focus,
+.modal .form-select:focus {
+  border-color: #7C3AED;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+}
+.modal .form-control.is-invalid,
+.modal .form-select.is-invalid {
+  border-color: #DC2626;
+}
+.modal .form-control:disabled,
+.modal .form-select:disabled {
+  background: #F9FAFB;
+  opacity: 0.6;
+}
+
+/* ── Leave type card ──────────────────────────────────────────────────────────── */
+.et-leave-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+  user-select: none;
+}
+.et-leave-card:hover {
+  border-color: #C4B5FD;
+  background: #FAF5FF;
+}
+.et-leave-card:has(input:checked) {
+  border-color: #7C3AED;
+  background: #F5F3FF;
+}
+
+/* ── Info note ───────────────────────────────────────────────────────────────── */
+.et-info-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #EFF6FF;
+  border-left: 3px solid #3B82F6;
+  border-radius: 0 6px 6px 0;
+  font-size: 12px;
+  color: #1D4ED8;
+}
+.et-info-note i {
+  font-size: 15px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+/* ── Loading state ───────────────────────────────────────────────────────────── */
+.et-loading {
+  text-align: center;
+  padding: 24px;
+  font-size: 13px;
+  color: #9CA3AF;
+}

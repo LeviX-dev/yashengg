@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave System - Browser Test Suite</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #663399;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .config-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .config-section label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+        .config-section input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .test-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .test-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .test-header:hover {
+            background: #e9ecef;
+        }
+        .test-header.active {
+            background: #e3f2fd;
+        }
+        .test-title {
+            font-weight: 600;
+            color: #333;
+        }
+        .test-route {
+            font-size: 12px;
+            color: #666;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .test-body {
+            padding: 20px;
+            display: none;
+            border-top: 1px solid #e0e0e0;
+        }
+        .test-body.active {
+            display: block;
+        }
+        .steps {
+            margin-bottom: 20px;
+        }
+        .steps h4 {
+            color: #663399;
+            margin-bottom: 10px;
+        }
+        .steps ol {
+            margin-left: 20px;
+        }
+        .steps li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        .api-section {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+        .api-section h4 {
+            color: #7ee787;
+            margin-bottom: 10px;
+            font-family: sans-serif;
+        }
+        .method {
+            color: #ffca28;
+            font-weight: bold;
+        }
+        .url {
+            color: #66d9ef;
+        }
+        .btn {
+            background: #663399;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #552288;
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+        }
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            display: block;
+        }
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            display: block;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status-fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .summary-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .summary-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #663399;
+        }
+        .summary-label {
+            color: #666;
+            font-size: 14px;
+        }
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .quick-link {
+            display: block;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #333;
+            transition: background 0.2s;
+        }
+        .quick-link:hover {
+            background: #e9ecef;
+        }
+        .quick-link strong {
+            display: block;
+            color: #663399;
+            margin-bottom: 5px;
+        }
+        .quick-link small {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#663399" stroke-width="2">
+                <path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+            </svg>
+            Leave System Test Suite
+        </h1>
+        <p class="subtitle">Browser-based UX + Backend Integration Tests</p>
+
+        <!-- Configuration -->
+        <div class="config-section">
+            <h3 style="margin-bottom: 15px; color: #333;">⚙️ Configuration</h3>
+            <label>Backend API URL:</label>
+            <input type="text" id="apiUrl" value="http://localhost:5000/api" placeholder="http://localhost:5000/api">
+            
+            <label>Frontend URL:</label>
+            <input type="text" id="frontendUrl" value="http://localhost:3000" placeholder="http://localhost:3000">
+            
+            <label>Auth Token (from localStorage after login):</label>
+            <input type="text" id="authToken" placeholder="Bearer YOUR_TOKEN_HERE">
+            
+            <label>Test Employee ID:</label>
+            <input type="number" id="employeeId" value="1">
+        </div>
+
+        <!-- Summary -->
+        <div class="summary">
+            <div class="summary-card">
+                <div class="summary-number" id="totalTests">6</div>
+                <div class="summary-label">Total Tests</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-number" id="passedTests" style="color: #28a745;">0</div>
+                <div class="summary-label">Passed</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-number" id="failedTests" style="color: #dc3545;">0</div>
+                <div class="summary-label">Failed</div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div style="margin-bottom: 30px;">
+            <h3 style="margin-bottom: 15px; color: #333;">🔗 Quick Access Routes</h3>
+            <div class="quick-links">
+                <a href="#" class="quick-link" onclick="openRoute('/organization/leave-policy'); return false;">
+                    <strong>Leave Policy Manager</strong>
+                    <small>/organization/leave-policy</small>
+                </a>
+                <a href="#" class="quick-link" onclick="openRoute('/employees'); return false;">
+                    <strong>Employee List</strong>
+                    <small>/employees (for bulk assign)</small>
+                </a>
+                <a href="#" class="quick-link" onclick="openRoute('/employees/1/leave'); return false;">
+                    <strong>Employee Leave Tab</strong>
+                    <small>/employees/:id/leave</small>
+                </a>
+                <a href="#" class="quick-link" onclick="openRoute('/hrcal/leave-holiday-manager'); return false;">
+                    <strong>HR Leave Manager</strong>
+                    <small>/hrcal/leave-holiday-manager</small>
+                </a>
+            </div>
+        </div>
+
+        <!-- Test Cases -->
+        <h3 style="margin-bottom: 15px; color: #333;">🧪 Test Cases</h3>
+
+        <!-- Test 1 -->
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(1)">
+                <span class="test-title">TEST 1: View Leave Policies</span>
+                <span class="test-route">GET /leave-policy/list</span>
+            </div>
+            <div class="test-body" id="test-body-1">
+                <div class="steps">
+                    <h4>Browser Steps:</h4>
+                    <ol>
+                        <li>Navigate to <strong>/organization/leave-policy</strong></li>
+                        <li>Verify policy table loads with columns: Title, Description, Leaves</li>
+                        <li>Check that leave components show: type, days, paid/unpaid badge</li>
+                    </ol>
+                </div>
+                <div class="api-section">
+                    <h4>API Test:</h4>
+                    <span class="method">GET</span> <span class="url">/api/leave-policy/list</span>
+                    <button class="btn" onclick="runAPITest(1, 'GET', '/leave-policy/list')">Run API Test</button>
+                    <div class="result" id="result-1"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 2 -->
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(2)">
+                <span class="test-title">TEST 2: Create Leave Policy</span>
+                <span class="test-route">POST /leave-policy/create</span>
+            </div>
+            <div class="test-body" id="test-body-2">
+                <div class="steps">
+                    <h4>Browser Steps:</h4>
+                    <ol>
+                        <li>Click "Add Leave Policy" button</li>
+                        <li>Fill: Title="Test Policy", Description="Test"</li>
+                        <li>Add components: Medical(15 days), Casual(5 days)</li>
+                        <li>Click "Save"</li>
+                        <li>Verify new policy appears in table</li>
+                    </ol>
+                </div>
+                <div class="api-section">
+                    <h4>API Test:</h4>
+                    <span class="method">POST</span> <span class="url">/api/leave-policy/create</span>
+                    <button class="btn" onclick="runCreatePolicyTest()">Run API Test</button>
+                    <div class="result" id="result-2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 3 -->
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(3)">
+                <span class="test-title">TEST 3: Bulk Assign Policy to Employees</span>
+                <span class="test-route">POST /leave-policy/bulk-assign</span>
+            </div>
+            <div class="test-body" id="test-body-3">
+                <div class="steps">
+                    <h4>Browser Steps:</h4>
+                    <ol>
+                        <li>Go to <strong>/employees</strong></li>
+                        <li>Select 2-3 employees via checkboxes</li>
+                        <li>Click "Apply Leave Policy" button</li>
+                        <li>Select a policy from dropdown</li>
+                        <li>Verify policy details show below</li>
+                        <li>Click "Apply leave policy"</li>
+                        <li>Check success message</li>
+                    </ol>
+                </div>
+                <div class="api-section">
+                    <h4>API Test:</h4>
+                    <span class="method">POST</span> <span class="url">/api/leave-policy/bulk-assign</span>
+                    <button class="btn" onclick="runBulkAssignTest()">Run API Test</button>
+                    <div class="result" id="result-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 4 -->
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(4)">
+                <span class="test-title">TEST 4: Employee Leave Balance</span>
+                <span class="test-route">GET /employee/:id/leave-balance</span>
+            </div>
+            <div class="test-body" id="test-body-4">
+                <div class="steps">
+                    <h4>Browser Steps:</h4>
+                    <ol>
+                        <li>Go to <strong>/employees/:id</strong></li>
+                        <li>Click "Leave" tab</li>
+                        <li>Click "Apply for Leave"</li>
+                        <li>Verify dropdown shows: "Medical1 (X days available)"</li>
+                    </ol>
+                </div>
+                <div class="api-section">
+                    <h4>API Test:</h4>
+                    <span class="method">GET</span> <span class="url">/api/employee/:id/leave-balance</span>
+                    <button class="btn" onclick="runBalanceTest()">Run API Test</button>
+                    <div class="result" id="result-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 5 -->
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(5)">
+                <span class="test-title">TEST 5: Apply for Leave</span>
+                <span class="test-route">POST /leave/apply</span>
+            </div>
+            <div class="test-body" id="test-body-5">
+                <div class="steps">
+                    <h4>Browser Steps:</h4>
+                    <ol>
+                        <li>On Leave tab, click "Apply for Leave"</li>
+                        <li>Select leave type with available balance</li>
+                        <li>Set dates (start tomorrow, end day after)</li>
+                        <li>Set total days (within available balance)</li>
+                        <li>Add reason</li>
+                        <li>Submit and check success</li>
+                    </ol>
+                </div>
+                <div class="api-section">
+                    <h4>API Test:</h4>
+                    <span class="method">POST</span> <span class="url">/api/leave/apply</span>
+                    <button class="btn" onclick="runApplyLeaveTest()">Run API Test</button>
+                    <div class="result" id="result-5"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 6 -->
+        <div class="test-card">
+            <div class="test-header" onclick="toggleTest(6)">
+                <span class="test-title">TEST 6: Insufficient Balance Protection</span>
+                <span class="test-route">POST /leave/apply (should fail)</span>
+            </div>
+            <div class="test-body" id="test-body-6">
+                <div class="steps">
+                    <h4>Browser Steps:</h4>
+                    <ol>
+                        <li>Check available balance (e.g., 3 days)</li>
+                        <li>Try to apply for more days (e.g., 5 days)</li>
+                        <li>Verify error: "Insufficient leave balance"</li>
+                        <li>Leave should NOT be created</li>
+                    </ol>
+                </div>
+                <div class="api-section">
+                    <h4>API Test:</h4>
+                    <span class="method">POST</span> <span class="url">/api/leave/apply (excess days)</span>
+                    <button class="btn" onclick="runInsufficientBalanceTest()">Run API Test</button>
+                    <div class="result" id="result-6"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Run All -->
+        <div style="margin-top: 30px; text-align: center;">
+            <button class="btn" style="font-size: 16px; padding: 15px 40px;" onclick="runAllTests()">
+                🚀 Run All API Tests
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Test State
+        let testResults = { passed: 0, failed: 0 };
+
+        // Toggle test card
+        function toggleTest(id) {
+            document.querySelectorAll('.test-header').forEach(h => h.classList.remove('active'));
+            document.querySelectorAll('.test-body').forEach(b => b.classList.remove('active'));
+            
+            const header = document.querySelectorAll('.test-header')[id-1];
+            const body = document.getElementById(`test-body-${id}`);
+            
+            header.classList.add('active');
+            body.classList.add('active');
+        }
+
+        // Open route in new tab
+        function openRoute(route) {
+            const baseUrl = document.getElementById('frontendUrl').value;
+            window.open(baseUrl + route, '_blank');
+        }
+
+        // Get config
+        function getConfig() {
+            return {
+                apiUrl: document.getElementById('apiUrl').value,
+                token: document.getElementById('authToken').value,
+                employeeId: document.getElementById('employeeId').value
+            };
+        }
+
+        // API Request helper
+        async function apiRequest(method, endpoint, body = null) {
+            const config = getConfig();
+            const url = config.apiUrl + endpoint;
+            
+            const options = {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${config.token}`
+                }
+            };
+            
+            if (body) options.body = JSON.stringify(body);
+            
+            const response = await fetch(url, options);
+            const data = await response.json();
+            return { status: response.status, data };
+        }
+
+        // Show result
+        function showResult(testId, success, message) {
+            const resultDiv = document.getElementById(`result-${testId}`);
+            resultDiv.className = 'result ' + (success ? 'success' : 'error');
+            resultDiv.innerHTML = `<strong>${success ? '✅ PASS' : '❌ FAIL'}</strong><br>${message}`;
+            
+            if (success) testResults.passed++;
+            else testResults.failed++;
+            
+            updateSummary();
+        }
+
+        // Update summary
+        function updateSummary() {
+            document.getElementById('passedTests').textContent = testResults.passed;
+            document.getElementById('failedTests').textContent = testResults.failed;
+        }
+
+        // ==================== TEST CASES ====================
+
+        // Test 1: Get Policies
+        async function runAPITest(testId, method, endpoint) {
+            try {
+                const result = await apiRequest(method, endpoint);
+                const success = result.data.success && Array.isArray(result.data.data);
+                showResult(testId, success, 
+                    success ? `Found ${result.data.data.length} policies` : 'Invalid response format');
+            } catch (err) {
+                showResult(testId, false, err.message);
+            }
+        }
+
+        // Test 2: Create Policy
+        async function runCreatePolicyTest() {
+            try {
+                const payload = {
+                    title: `Test Policy ${Date.now()}`,
+                    description: 'Automated browser test',
+                    level: 1,
+                    components: [
+                        { leave_type_id: 1, allocated_days: 10, is_paid: 1 },
+                        { leave_type_id: 2, allocated_days: 5, is_paid: 1 }
+                    ]
+                };
+                const result = await apiRequest('POST', '/leave-policy/create', payload);
+                const success = result.data.success && result.data.policy_id;
+                showResult(2, success, 
+                    success ? `Created policy ID: ${result.data.policy_id}` : result.data.message);
+            } catch (err) {
+                showResult(2, false, err.message);
+            }
+        }
+
+        // Test 3: Bulk Assign
+        async function runBulkAssignTest() {
+            try {
+                const config = getConfig();
+                const payload = {
+                    policy_id: 1,
+                    employee_ids: [parseInt(config.employeeId)],
+                    assigned_by: 1
+                };
+                const result = await apiRequest('POST', '/leave-policy/bulk-assign', payload);
+                showResult(3, result.data.success, 
+                    result.data.message || result.data.error);
+            } catch (err) {
+                showResult(3, false, err.message);
+            }
+        }
+
+        // Test 4: Leave Balance
+        async function runBalanceTest() {
+            try {
+                const config = getConfig();
+                const result = await apiRequest('GET', `/employee/${config.employeeId}/leave-balance`);
+                const hasBalance = result.data.data && result.data.data.length > 0;
+                showResult(4, result.data.success, 
+                    hasBalance ? `Found ${result.data.data.length} leave types` : 'No leave balance found');
+            } catch (err) {
+                showResult(4, false, err.message);
+            }
+        }
+
+        // Test 5: Apply Leave
+        async function runApplyLeaveTest() {
+            try {
+                const config = getConfig();
+                const today = new Date();
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                const dayAfter = new Date(today);
+                dayAfter.setDate(dayAfter.getDate() + 2);
+                
+                const payload = {
+                    employee_id: parseInt(config.employeeId),
+                    leave_type_id: 1,
+                    start_date: tomorrow.toISOString().split('T')[0],
+                    end_date: dayAfter.toISOString().split('T')[0],
+                    total_days: 2,
+                    leave_reason: 'Browser test leave',
+                    company_id: 1,
+                    department_id: 1
+                };
+                const result = await apiRequest('POST', '/leave/apply', payload);
+                showResult(5, result.data.success, 
+                    result.data.message || result.data.error);
+            } catch (err) {
+                showResult(5, false, err.message);
+            }
+        }
+
+        // Test 6: Insufficient Balance
+        async function runInsufficientBalanceTest() {
+            try {
+                const config = getConfig();
+                const today = new Date();
+                const future = new Date(today);
+                future.setDate(future.getDate() + 10);
+                
+                const payload = {
+                    employee_id: parseInt(config.employeeId),
+                    leave_type_id: 1,
+                    start_date: today.toISOString().split('T')[0],
+                    end_date: future.toISOString().split('T')[0],
+                    total_days: 100, // Excessive days
+                    leave_reason: 'Should fail test',
+                    company_id: 1,
+                    department_id: 1
+                };
+                const result = await apiRequest('POST', '/leave/apply', payload);
+                // Should fail
+                const failed = !result.data.success && result.data.message?.includes('Insufficient');
+                showResult(6, failed, 
+                    failed ? 'Correctly blocked excess leave' : 'Should have failed with insufficient balance');
+            } catch (err) {
+                showResult(6, true, 'Request blocked as expected');
+            }
+        }
+
+        // Run All Tests
+        async function runAllTests() {
+            testResults = { passed: 0, failed: 0 };
+            
+            await runAPITest(1, 'GET', '/leave-policy/list');
+            await runCreatePolicyTest();
+            await runBulkAssignTest();
+            await runBalanceTest();
+            await runApplyLeaveTest();
+            await runInsufficientBalanceTest();
+            
+            alert(`Tests Complete!\n✅ Passed: ${testResults.passed}\n❌ Failed: ${testResults.failed}`);
+        }
+
+        // Expand first test by default
+        toggleTest(1);
+    </script>
+</body>
+</html>
